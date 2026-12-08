@@ -13,6 +13,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Olgun\RustStrict\Attributes\ValidatedInput;
 use Olgun\TrustedDevices\Models\TrustedDevice;
 use Olgun\TrustedDevices\Support\Offer;
 use Olgun\TrustedDevices\Support\Settings;
@@ -52,6 +53,7 @@ final class TrustedDeviceController extends Controller
         ]);
     }
 
+    #[ValidatedInput(reason: 'Validates days inline: required, one of the configured choices or never; only a signed-in user who was offered the question gets here.')]
     public function store(Request $request): RedirectResponse
     {
         $user = $this->user();
@@ -81,6 +83,7 @@ final class TrustedDeviceController extends Controller
             ->with('trusted-devices.status', 'trusted');
     }
 
+    #[ValidatedInput(reason: 'The only input is the route uuid: it must be a UUID (404 otherwise), and Forget acts only on a device of the signed-in user.')]
     public function destroy(Request $request, string $uuid): RedirectResponse
     {
         $user = $this->user();
