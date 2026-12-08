@@ -225,6 +225,20 @@ After the answer the session holds `trusted-devices.status`: `trusted`, `too-lat
 - **`ability => null`** offers the question to every person with a confirmed factor. Set an ability to offer it to
   administrators only.
 
+## With laravel-rust-strict
+
+`olgunozoktas/laravel-rust-strict` audits each write route of an
+app: does its action guard its input? The two write actions of this package say how they do it, with that package's
+attributes:
+
+| Route | Attribute | Why |
+|---|---|---|
+| `trusted-devices.store` | `#[ValidatedInput]` | `days` is validated inline: one of the configured choices, or `never`. |
+| `trusted-devices.destroy` | `#[ValidatedInput]` | The route `uuid` must be a UUID, and Forget acts only on a device of the signed-in person. |
+
+This package does not require laravel-rust-strict. PHP reads an attribute class only when code asks for it, so the
+attributes do nothing in an app without it.
+
 ## Testing
 
 ```bash

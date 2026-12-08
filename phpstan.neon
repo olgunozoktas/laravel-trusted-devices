@@ -11,3 +11,13 @@ parameters:
     # `config/` is not analysed: Larastan's "env() outside the config directory"
     # rule keys off the APP's config path, so a package's own config file trips
     # it on every line. The file is a plain array literal with no logic.
+
+    # The rust-strict input markers (`#[NoValidationRequired]`, `#[ValidatedInput]` of
+    # olgunozoktas/laravel-rust-strict) tell that package's audit how each write
+    # action guards its input. This package does not depend on it: PHP reads an
+    # attribute class only when code asks for it, so the markers are inert in an
+    # app without rust-strict. Only that namespace's missing class is ignored.
+    ignoreErrors:
+        -
+            identifier: attribute.notFound
+            message: '#^Attribute class Olgun\\RustStrict\\Attributes\\(NoValidationRequired|ValidatedInput) does not exist\.$#'
